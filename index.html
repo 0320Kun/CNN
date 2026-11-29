@@ -34,13 +34,17 @@
             </div>
             <div class="hero-note"><span aria-hidden="true">✦</span> 不需要任何 AI 或程式設計背景</div>
           </div>
-          <div class="hero-art" aria-hidden="true">
-            <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
-            <div class="art-grid"></div>
-            <div class="chip-card"><div class="chip-top"><span>VISION CORE</span><span class="live-dot"></span></div><div class="chip-symbol">⌘</div><div class="chip-label">CNN<span> SYSTEM</span></div><div class="chip-bottom"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-            <div class="float-tag tag-top"><span class="tag-icon">◈</span><span><small>NEURAL NETWORK</small><b>系統待修復</b></span></div>
-            <div class="float-tag tag-bottom"><span class="tag-icon tag-green">✳</span><span><small>MISSION STATUS</small><b>等待維修員加入</b></span></div>
-            <span class="spark spark-a">✦</span><span class="spark spark-b">✧</span><span class="spark spark-c">·</span>
+          <div class="hero-art" role="img" aria-label="CNN 影像辨識流程：圖片經過卷積特徵、神經網路訊號，最後產生分類結果">
+            <div class="vision-flow">
+              <div class="vision-step vision-input"><span class="vision-step-index">輸入</span><div class="pixel-sample" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><b>圖片</b></div>
+              <span class="vision-arrow" aria-hidden="true">→</span>
+              <div class="vision-step vision-feature"><span class="vision-step-index">特徵</span><svg viewBox="0 0 88 72" aria-hidden="true"><path d="M8 54 29 18l19 35 15-23 17 24M12 60h64"/></svg><b>卷積</b></div>
+              <span class="vision-arrow" aria-hidden="true">→</span>
+              <div class="vision-step vision-network"><span class="vision-step-index">訊號</span><div class="mini-network" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><svg viewBox="0 0 88 72"><path d="M18 18 44 12M18 18 44 36M18 54 44 36M18 54 44 60M44 12 70 24M44 36 70 24M44 36 70 48M44 60 70 48"/></svg></div><b>神經網路</b></div>
+              <span class="vision-arrow" aria-hidden="true">→</span>
+              <div class="vision-step vision-output"><span class="vision-step-index">結果</span><div class="prediction-lines" aria-hidden="true"><i></i><i></i><i></i></div><b>分類</b></div>
+            </div>
+            <p class="vision-caption">你將親手調整這些步驟，找回 AI 的辨識能力。</p>
           </div>
         </div>
         <div class="home-footer"><span>一場關於 AI 如何看見的解謎旅程</span><span>01 <i></i> 06</span></div>
@@ -100,7 +104,7 @@
       </section>
     </main>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <dialog id="settings-dialog" class="settings-dialog"><form method="dialog"><h2>遊戲設定</h2><label for="theme-choice">外觀</label><select id="theme-choice"><option value="dark">深色模式</option><option value="light">淺色模式</option></select><div class="lesson-nav"><button class="button button-primary">完成</button></div></form></dialog>
+    <dialog id="settings-dialog" class="settings-dialog"><form method="dialog"><h2>遊戲設定</h2><label for="theme-choice">外觀</label><select id="theme-choice"><option value="light">淺色模式</option><option value="dark">深色模式</option></select><div class="lesson-nav"><button class="button button-primary">完成</button></div></form></dialog>
     <footer class="site-footer"><span>AI 維修員 CNN 解密</span><span>學習 AI，從看懂開始。</span></footer>
   </div>
 </body>
