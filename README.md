@@ -1,8 +1,19 @@
 # AI 維修員｜CNN 解密
 
-下載專案並解壓縮，用電腦版 Chrome 開啟 [CNN-FPS-V3.3.html](CNN-FPS-V3.3.html) 即可離線遊玩。需要 WebGL 和滑鼠鍵盤。重新整理會從第一關開始。
+下載專案並解壓縮，用電腦版 Chrome 開啟 [CNN-FPS-V3.3.html](games/CNN-FPS-V3.3.html) 即可離線遊玩。需要 WebGL 和滑鼠鍵盤。重新整理會從第一關開始。
 
-![模型診斷室](CNN-FPS-V3.3-7.png)
+![模型診斷室](docs/screenshots/CNN-FPS-V3.3-7.png)
+
+## 專案導覽
+
+| 入口 | 內容 |
+|---|---|
+| [八關主線](games/CNN-FPS-V3.3.html) | 目前的第一人稱版本，可單獨下載 |
+| [歷代版本](games/archive/) | 七個獨立 HTML 樣本 |
+| [2D 首頁](index.html) · [程式與樣式](src/2d/) | 維護原始教學版 |
+| [遊戲截圖](docs/screenshots/) | 依版本與房間編號命名 |
+| [產品設計](docs/PRODUCT.md) · [使用案例](docs/AI維修員CNN解密_UseCase規格書_v1.2.txt) · [設計紀錄](docs/design/) | 需求與設計演進 |
+| [八關測試](tests/playthrough.cjs) | 自動試玩與截圖 |
 
 ## 操作與八關流程
 
@@ -25,16 +36,15 @@ WASD 移動，Shift 奔跑，拖曳或方向鍵轉向。點擊機關，或以準
 
 每個 HTML 樣本都可獨立開啟。以下依開發順序整理。
 
-1. [2D 教學](CNN-demo.html) 與 [原始網頁入口](index.html)
-2. [3D 等角實驗室](CNN-3D.html)
-3. [第一人稱探索與道具](CNN-FPS.html)
-4. [V2 模型工作站](CNN-FPS-V2.html)
-5. [V3 三房間機關](CNN-FPS-V3.html)
-6. [V3.1 小鈴的實驗筆記](CNN-FPS-V3.1.html)
-7. [V3.2 六關主線](CNN-FPS-V3.2.html)
-8. [V3.3 八關主線](CNN-FPS-V3.3.html)
+1. [2D 教學](games/archive/CNN-demo.html) 與 [原始網頁入口](index.html)
+2. [3D 等角實驗室](games/archive/CNN-3D.html)
+3. [第一人稱探索與道具](games/archive/CNN-FPS.html)
+4. [V2 模型工作站](games/archive/CNN-FPS-V2.html)
+5. [V3 三房間機關](games/archive/CNN-FPS-V3.html)
+6. [V3.1 小鈴的實驗筆記](games/archive/CNN-FPS-V3.1.html)
+7. [V3.2 六關主線](games/archive/CNN-FPS-V3.2.html)
+8. [V3.3 八關主線](games/CNN-FPS-V3.3.html)
 
-[產品設計](PRODUCT.md) · [使用案例](doc/) · [介面設計與實作計畫](docs/superpowers/)
 
 ## 測試與發布
 
@@ -47,4 +57,8 @@ node tests/playthrough.cjs
 
 腳本透過 Chrome 依序試玩八關，涵蓋實驗筆記、掃描重試、能源耗盡與重置、模型診斷及部署。截圖寫入 test-results/。測試依賴目前的機關排列，改動場景時需同步檢查點擊順序。
 
-GitHub Pages 沿用主分支的 [.github/workflows/static.yml](.github/workflows/static.yml)，推送 main 後部署根目錄，首頁仍是 2D 版。部署後可在網站根網址加上 CNN-FPS-V3.3.html 開啟八關版。[本機 Pages 設定副本](docs/workflows/pages.yml) 僅供參考，以免重複部署。
+## GitHub Pages
+
+[部署流程](.github/workflows/static.yml) 在 main 更新時執行。網站首頁保留 2D 教學版，八關版入口為 `games/CNN-FPS-V3.3.html`。發布時會在網站根目錄額外放置各版 HTML、截圖及 2D 資源，讓既有書籤繼續生效。這些相容路徑只存在於部署產物。本機請依上表開啟檔案。
+
+[早期 Pages 設定](docs/workflows/pages.yml) 僅供查閱。

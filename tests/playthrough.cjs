@@ -5,7 +5,7 @@ const {resolve}=require('node:path')
 const errors=[]
 ;(async()=>{const b=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
 try{const p=await b.newPage({viewport:{width:1200,height:760}});p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(30000)
-await p.goto(pathToFileURL(resolve(__dirname,'../CNN-FPS-V3.3.html')).href)
+await p.goto(pathToFileURL(resolve(__dirname,'../games/CNN-FPS-V3.3.html')).href)
 const wait=async()=>p.waitForTimeout(450),shot=async n=>{await wait();await p.screenshot({path:'test-results/room-'+n+'.png'})},key=k=>p.keyboard.press(k)
 async function click(i,right=false){let xy=await p.evaluate(i=>{let a=targets[i].getWorldPosition(new V()).project(C);return [(a.x+1)*innerWidth/2,(1-a.y)*innerHeight/2]},i);await p.mouse.click(...xy,{button:right?'right':'left'})}
 async function walk(n){await p.waitForFunction(()=>open>.95);await p.keyboard.down('Shift');await p.keyboard.down('w');await p.waitForFunction(n=>room===n||menu.open,n);await p.keyboard.up('w');await p.keyboard.up('Shift');await wait();console.log('walk',n)}
