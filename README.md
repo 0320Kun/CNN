@@ -1,64 +1,89 @@
-# AI 維修員｜CNN 解密
+# AI Repair Technician — Inside a CNN
 
-下載專案並解壓縮，用電腦版 Chrome 開啟 [CNN-FPS-V3.3.html](games/CNN-FPS-V3.3.html) 即可離線遊玩。需要 WebGL 和滑鼠鍵盤。重新整理會從第一關開始。
+**English** · [繁體中文](README.zh-TW.md)
 
-![模型診斷室](docs/screenshots/CNN-FPS-V3.3-7.png)
+[Play all eight rooms](https://0320kun.github.io/CNN/games/CNN-FPS-V3.3.html) · [Download the standalone game](https://github.com/0320Kun/CNN/raw/refs/heads/main/games/CNN-FPS-V3.3.html) · [Browse screenshots](docs/screenshots/)
 
-## 專案導覽
+How do you build a bridge out of a line of pixels? In the second room, you arrange nine weights on a chip and scan a wall. The stronger the response, the higher a platform rises. If your filter also reacts to vertical lines, the wrong platforms light up.
 
-| 入口 | 內容 |
-|---|---|
-| [八關主線](games/CNN-FPS-V3.3.html) | 目前的第一人稱版本，可單獨下載 |
-| [歷代版本](games/archive/) | 七個獨立 HTML 樣本 |
-| [2D 首頁](index.html) · [程式與樣式](src/2d/) | 維護原始教學版 |
-| [遊戲截圖](docs/screenshots/) | 依版本與房間編號命名 |
-| [產品設計](docs/PRODUCT.md) · [使用案例](docs/AI維修員CNN解密_UseCase規格書_v1.2.txt) · [設計紀錄](docs/design/) | 需求與設計演進 |
-| [八關測試](tests/playthrough.cjs) | 自動試玩與截圖 |
+That bridge is your first working convolution filter. Across eight first-person puzzles, you’ll repair a vision system and learn how a **convolutional neural network (CNN)** turns pixels into predictions. No programming experience is required.
 
-## 操作與八關流程
+> **Game language:** V3.3 is playable in Traditional Chinese. English gameplay is planned. This guide covers the controls and objectives in English.
 
-WASD 移動，Shift 奔跑，拖曳或方向鍵轉向。點擊機關，或以準星瞄準後按 E 操作、Q 反向操作。按 B 開啟小鈴的實驗筆記，H 取得提示，R 回到入口，Esc 暫停或重玩本房。修復後走進 EXIT。
+![The model diagnostics room showing a misclassified image and a confusion matrix](docs/screenshots/CNN-FPS-V3.3-7.png)
 
-| 房間 | 任務 | 學習重點 |
-|---|---|---|
-| 01 像素檢測室 | 按 F 比對數字，按 1、2 調整亮度，修好愛心 | 像素與矩陣 |
-| 02 卷積研究室 | 組裝晶片，掃描並走過升起的平台 | 權重、特徵圖與方向選擇性 |
-| 03 訊號過濾室 | 旋轉偏置旋鈕，完成兩輪供電 | Bias 與 ReLU |
-| 04 資料壓縮室 | 分區提取峰值，再調整平均輸出 | 最大與平均池化 |
-| 05 特徵分析室 | 比較多枚鏡頭，辨識三個貨箱 | 通道與空間位置 |
-| 06 神經訓練室 | 在 30 輪能源內訓練、評估並部署 | 學習率、SGD、交叉熵 |
-| 07 模型診斷室 | 找出最弱類別，標註三批代表圖後重訓 | 過度擬合與混淆矩陣 |
-| 08 中央視覺核心 | 組合濾鏡、選池化方式、訓練、回復最佳權重及部署 | 驗證與獨立測試 |
+## Start playing
 
-最終模型使用 8×8 合成線條圖、3 個 3×3 卷積核、ReLU、2×2 池化、全域平均與三類 Softmax。訓練集 180 張，驗證集 60 張。部署要求驗證準確率至少 85%、Loss 不超過 0.40，另以 90 張測試圖達成至少 85% 準確率。第七關同時改變資料量與輪數，適合觀察模型差異，無法單獨判定其中一項的效果。
+Use a desktop browser with WebGL, a keyboard, and a mouse. For offline play, open the downloaded `CNN-FPS-V3.3.html` file in Chrome. The game runs locally without a server or package installation. **Reloading starts a new run.**
 
-## 開發歷程
+In the first room, press **F** to reveal pixel values. Match the heart on the left by editing the panel on the right. Press **1** for half brightness or **2** for full brightness, then left-click to paint or right-click to erase. Walk through **EXIT** when the door opens.
 
-每個 HTML 樣本都可獨立開啟。以下依開發順序整理。
+| Control | Action |
+| --- | --- |
+| WASD / Shift | Move / sprint |
+| Drag the mouse or use the arrow keys | Look around |
+| Left-click / right-click | Operate a device / reverse the action where supported |
+| E / Q | Use the same actions with the center reticle |
+| B | Open your robot guide’s lab notebook (小鈴的實驗筆記) and try an experiment without changing the puzzle |
+| H | Ask for a hint (提示) |
+| R | Return to the room entrance |
+| Esc | Pause or restart the current room |
 
-1. [2D 教學](games/archive/CNN-demo.html) 與 [原始網頁入口](index.html)
-2. [3D 等角實驗室](games/archive/CNN-3D.html)
-3. [第一人稱探索與道具](games/archive/CNN-FPS.html)
-4. [V2 模型工作站](games/archive/CNN-FPS-V2.html)
-5. [V3 三房間機關](games/archive/CNN-FPS-V3.html)
-6. [V3.1 小鈴的實驗筆記](games/archive/CNN-FPS-V3.1.html)
-7. [V3.2 六關主線](games/archive/CNN-FPS-V3.2.html)
-8. [V3.3 八關主線](games/CNN-FPS-V3.3.html)
+## Eight rooms, one vision system
 
+| Room | Your task | What you learn |
+| --- | --- | --- |
+| 01 · Pixel Inspection | Restore a damaged heart using three brightness levels. | Pixels and matrices |
+| 02 · Convolution Lab | Build a filter that raises the central bridge and ignores vertical lines. | Weights and feature maps |
+| 03 · Signal Control | Turn one dial to satisfy two sets of power targets. | Bias and ReLU |
+| 04 · Data Compression | Extract the strongest signal in each region, then calculate its average. | Max and average pooling |
+| 05 · Feature Analysis | Compare the positions of horizontal, vertical, and diagonal responses to identify cargo markings. | Channels and spatial patterns |
+| 06 · Training Reactor | Train a classifier before you spend 30 energy units, one per epoch. | Learning rate, stochastic gradient descent, and loss |
+| 07 · Model Diagnostics | Find the weakest class, label three sample batches, and retrain. | Overfitting and confusion matrices |
+| 08 · Central Vision Core | Combine filters, choose a pooling method, train, and deploy your model. | Validation and independent testing |
 
-## 測試與發布
+## How the model works
 
-遊玩無需安裝套件。要重跑自動試玩，請準備 Node.js、Google Chrome，並在專案根目錄執行以下命令。
+The final room trains a small CNN in the browser. Its 42 parameters learn from synthetic 8×8 images of horizontal, vertical, and diagonal lines.
+
+```text
+8×8 input → three 3×3 filters + bias → ReLU → 2×2 pooling
+          → global average pooling → dense layer → three-class softmax
+```
+
+The model trains on 180 images. To deploy, reach at least **85% accuracy** and a cross-entropy loss of **0.40 or less** on 60 validation images. A separate set of 90 test images must also reach **85% accuracy**.
+
+In Room 7, retraining changes both the number of examples and the number of epochs. The comparison illustrates a generalization gap, but it cannot isolate the effect of either change alone.
+
+## Bilingual gameplay roadmap
+
+The next goal is to let players switch between **Traditional Chinese and English** without losing their place in a room. Planned work includes translating device labels, objectives, hints, notebook experiments, and completion reports. A shared glossary will keep terms such as *kernel* (卷積核), *bias* (偏置), and *pooling* (池化) consistent across rooms.
+
+## Explore the repository
+
+| Path | Contents |
+| --- | --- |
+| [games/CNN-FPS-V3.3.html](games/CNN-FPS-V3.3.html) | Current eight-room game |
+| [games/archive/](games/archive/) | Seven earlier standalone versions |
+| [index.html](index.html) and [src/2d/](src/2d/) | Original 2D tutorial and its source files |
+| [docs/](docs/) | [Product brief](docs/PRODUCT.md), [use cases](docs/AI維修員CNN解密_UseCase規格書_v1.2.txt), and [design notes](docs/design/) |
+| [tests/playthrough.cjs](tests/playthrough.cjs) | Automated playthrough and screenshots |
+
+### Earlier versions
+
+Follow the project from the [2D tutorial](games/archive/CNN-demo.html) to the [isometric lab](games/archive/CNN-3D.html), [first-person prototype](games/archive/CNN-FPS.html), and [V2 training console](games/archive/CNN-FPS-V2.html). [V3](games/archive/CNN-FPS-V3.html) introduced three puzzle rooms, [V3.1](games/archive/CNN-FPS-V3.1.html) added interactive notebooks, and [V3.2](games/archive/CNN-FPS-V3.2.html) expanded the campaign to six rooms.
+
+### Run the playthrough
+
+With Node.js and Google Chrome installed, run these commands from the repository root.
 
 ```sh
 npm install --no-save --package-lock=false playwright
 node tests/playthrough.cjs
 ```
 
-腳本透過 Chrome 依序試玩八關，涵蓋實驗筆記、掃描重試、能源耗盡與重置、模型診斷及部署。截圖寫入 test-results/。測試依賴目前的機關排列，改動場景時需同步檢查點擊順序。
+The script visits all eight rooms, opens notebooks, retries a failed scan, exhausts and resets training energy, and deploys the final model. It writes screenshots to `test-results/`. If you rearrange interactive objects, check the test’s click sequence.
 
-## GitHub Pages
+### Publish with GitHub Pages
 
-[部署流程](.github/workflows/static.yml) 在 main 更新時執行。網站首頁保留 2D 教學版，八關版入口為 `games/CNN-FPS-V3.3.html`。發布時會在網站根目錄額外放置各版 HTML、截圖及 2D 資源，讓既有書籤繼續生效。這些相容路徑只存在於部署產物。本機請依上表開啟檔案。
-
-[早期 Pages 設定](docs/workflows/pages.yml) 僅供查閱。
+The [Pages workflow](.github/workflows/static.yml) runs when `main` changes. The site root opens the original 2D tutorial. The eight-room game lives at `games/CNN-FPS-V3.3.html`. The workflow also copies older files to the site root to preserve bookmarks. The [archived workflow](docs/workflows/pages.yml) is for reference only.
