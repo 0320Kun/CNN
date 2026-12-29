@@ -1,8 +1,8 @@
-# AI 維修員｜CNN 解密
+# Neural Reboot
 
 [English](README.md) · **繁體中文**
 
-[線上遊玩八關版](https://0320kun.github.io/CNN/games/CNN-FPS-V3.3.html)
+[線上遊玩八關版](https://0320kun.github.io/Neural-Reboot/games/CNN-FPS-V3.3.html)
 
 下載專案並解壓縮，用電腦版 Chrome 開啟 [CNN-FPS-V3.3.html](games/CNN-FPS-V3.3.html) 即可離線遊玩。需要 WebGL 和滑鼠鍵盤。重新整理會從第一關開始。
 

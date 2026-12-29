@@ -12,7 +12,7 @@ Visitors and general users who want to learn how convolutional neural networks r
 
 ## Product Purpose
 
-AI 維修員 CNN 解密 teaches the basics of CNNs through a puzzle game in which players repair an AI vision system and observe how its image recognition changes. Success means players can complete short lessons and apply the concepts in repair tasks.
+Neural Reboot teaches the basics of CNNs through a puzzle game in which players repair an AI vision system and observe how its image recognition changes. Success means players can complete short lessons and apply the concepts in repair tasks.
 
 ## Positioning
 

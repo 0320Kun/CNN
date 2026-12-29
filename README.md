@@ -1,8 +1,8 @@
-# AI Repair Technician — Inside a CNN
+# Neural Reboot
 
 **English** · [繁體中文](README.zh-TW.md)
 
-[Play all eight rooms](https://0320kun.github.io/CNN/games/CNN-FPS-V3.3.html) · [Download the standalone game](https://github.com/0320Kun/CNN/raw/refs/heads/main/games/CNN-FPS-V3.3.html) · [Browse screenshots](docs/screenshots/)
+[Play all eight rooms](https://0320kun.github.io/Neural-Reboot/games/CNN-FPS-V3.3.html) · [Download the standalone game](https://github.com/0320Kun/Neural-Reboot/raw/refs/heads/main/games/CNN-FPS-V3.3.html) · [Browse screenshots](docs/screenshots/)
 
 How do you build a bridge out of a line of pixels? In the second room, you arrange nine weights on a chip and scan a wall. The stronger the response, the higher a platform rises. If your filter also reacts to vertical lines, the wrong platforms light up.
 
