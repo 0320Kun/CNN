@@ -1,0 +1,36 @@
+const {chromium}=require('playwright')
+const assert=require('node:assert/strict')
+const {pathToFileURL}=require('node:url')
+const {resolve}=require('node:path')
+const errors=[]
+;(async()=>{const b=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
+try{const p=await b.newPage({viewport:{width:1200,height:760}});p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(30000)
+await p.goto(pathToFileURL(resolve(__dirname,'../CNN-FPS-V3.3.html')).href)
+const wait=async()=>p.waitForTimeout(450),shot=async n=>{await wait();await p.screenshot({path:'test-results/room-'+n+'.png'})},key=k=>p.keyboard.press(k)
+async function click(i,right=false){let xy=await p.evaluate(i=>{let a=targets[i].getWorldPosition(new V()).project(C);return [(a.x+1)*innerWidth/2,(1-a.y)*innerHeight/2]},i);await p.mouse.click(...xy,{button:right?'right':'left'})}
+async function walk(n){await p.waitForFunction(()=>open>.95);await p.keyboard.down('Shift');await p.keyboard.down('w');await p.waitForFunction(n=>room===n||menu.open,n);await p.keyboard.up('w');await p.keyboard.up('Shift');await wait();console.log('walk',n)}
+await shot(1);await key('b');await p.click('#try');await key('Escape');await key('f');await click(4,true);await click(12);await click(8);await key('1');for(let i of [1,16,22])await click(i)
+console.log(await p.evaluate(()=>[solved,values]));await walk(1);await key('b');await p.click('#try');await shot(2);await p.click('#returnGame')
+await key('3');for(let i of [3,4,5])await click(i);await key('Space');await p.waitForTimeout(500);await key('Space');await key('b');await p.click('#live');await key('Escape');await key('Space');await p.waitForFunction(()=>scan<0)
+console.log(await p.evaluate(()=>[solved,values]));await key('1');for(let i of [0,1,2])await click(i);await click(9);await p.waitForFunction(()=>solved);await walk(2);await key('b');await p.click('#try');await shot(3);await p.click('#returnGame')
+await click(1);await click(1);await click(3);await click(2);await click(2);await click(2);await click(3)
+console.log(await p.evaluate(()=>[phase,bias,solved]));await walk(3);
+async function note(){await key('b');await p.click('#try');await p.click('#live');await p.click('#returnGame')}
+await note();await shot(4);await click(20);for(let i of [5,7,12,10,20])await click(i)
+for(let i=0;i<4;i++)for(let j=0;j<[4,3,2,4][i];j++)await click(16+i,true)
+await click(20);await walk(4)
+await note();await wait();await click(3)
+for(let i of [1,0,2]){for(let j of [0,1,2])await click(j);if(i===1)await shot(5);console.log(await p.evaluate(()=>[phase,seenLens.size,targets.length]));await click(3+i)}
+await walk(5);await note();await click(7)
+for(let i of [1,3,3,5])await click(i)
+await p.waitForFunction(()=>energy===15);await click(5);await p.waitForFunction(()=>energy===0)
+console.log('empty',await p.evaluate(()=>[energy,net.pass()]));await click(6)
+for(let i of [2,2,3,5])await click(i);await p.waitForFunction(()=>energy===20);await shot(6);await click(5);await p.waitForFunction(()=>energy===10);await click(7);await walk(6)
+await note();await click(0);await shot(7);for(let i of [1,3,1,3,1,2,0,0])await click(i)
+console.log(await p.evaluate(()=>[room,phase,solved]));await walk(7)
+await note();for(let i of [9,1,2,2,5,6])await click(i)
+await p.waitForFunction(()=>core.round===5);await click(6);await p.waitForFunction(()=>core.round===10);await shot(8)
+await click(8);await p.click('#returnGame');await click(7);await click(9)
+console.log(await p.evaluate(()=>[core.n.read(),solved]));await walk(8)
+assert.match(await p.innerText('dialog'),/08 COMPLETE/);assert.equal(await p.evaluate(()=>rounds.length),8);assert.deepEqual(errors,[]);console.log('Eight rooms completed')
+}finally{await b.close()}})()
