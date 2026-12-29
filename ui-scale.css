@@ -258,3 +258,33 @@ body{font-size:16px;line-height:1.65}
   .other-task>p,.other-intro>p{font-size:11px}
   .feature-card,.feature-layer{font-size:9px}
 }
+
+/* Readable lesson and touch targets */
+body{font-size:16px;line-height:1.6}
+.mode-desc,.section-subtitle,.chapter-copy small,.chapter-state,.chapter-time,.chapter-number,.mode-meta,.recommend-tag,.lock-tag,.notice-banner p span,.dev-badge,.list-footer,.level-card>small,.level-status{font-size:13px}
+.button,.text-link,.inline-link,.guest-pill{font-size:15px}
+.back-button{width:46px;height:46px}
+.chapter-open,.mode-card{min-height:56px}
+.chapter-copy b,.mode-title{font-size:17px}
+@media(max-width:580px){
+  .app-shell{width:calc(100% - 32px)}
+  .mode-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .placeholder-row{min-height:72px;padding-inline:12px;gap:10px}
+  .chapter-copy b,.mode-title{font-size:16px}
+  .chapter-copy small,.chapter-state,.chapter-time,.mode-desc,.mode-meta,.list-footer{font-size:12px}
+  .lesson-step-count,.lesson-title-wrap .eyebrow,.lesson-kicker{font-size:12px}
+  .lesson-title-wrap h1{font-size:23px}
+  .lesson-copy>p,.lesson-section-heading p,.quiz-panel>p,.lesson-complete>p{font-size:15px}
+  .lesson-panel .button,.lesson-nav .button{min-height:44px;font-size:13px}
+  .connection-list{grid-template-columns:repeat(2,minmax(0,1fr));max-height:none;overflow:visible}
+  .connection-row{min-height:44px;font-size:12px;padding:8px}
+  .network-neuron{min-height:36px;min-width:38px;font-size:12px}
+  .network-visual-head,.connection-title,.weight-panel>p,.target-note,.task-status,.hint-message{font-size:12px}
+  .formula-heading,.formula-heading small,.output-formula h4,.case-label,.target-value,.formula-line{font-size:11px}
+  .other-task>p,.other-intro>p,.demo-example,.quiz-option{font-size:14px}
+  .feature-card,.feature-layer{min-height:64px;font-size:12px}
+  .feature-card small,.feature-layer small{font-size:11px}
+}
+.connection-row{min-height:44px}
+@media(max-width:580px){.connection-row{min-height:44px}}
+.demo-network small,.network-layer>small,.connection-title small,.formula-heading,.formula-heading small,.output-formula h4,.case-label,.target-value,.range-labels,.selected-edge-label,.target-note,.task-status,.hint-button{font-size:12px}
